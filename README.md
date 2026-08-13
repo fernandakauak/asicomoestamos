@@ -1,5 +1,8 @@
-# Vue 3 + Vite
+# Así como estamos... - Tu diario de ánimo
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Puedes registrar tu estado de ánimo para aportar a tu tratamiento médico, ver cómo varía tu salud mental o, quién sabe, ver cómo caes en un vórtice de desesperación a un mundo de sensaciones.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+--------------
+
+Aplicación realizada para el Curso de Desarrollo de Aplicaciones Web Trainee 2.0 de SENCE, año 2026.
+Puedes verla aquí: https://fernandakauak.github.io/asicomoestamos/
