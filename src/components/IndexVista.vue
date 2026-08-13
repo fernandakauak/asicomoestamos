@@ -9,22 +9,11 @@
         { estado : '', animo : [], infoAnimo : '' }
     )
 
-    //envío formulario
-    const enviado = ref(false)
-    function enviar() {
-        if (!datoValido) return;
-        enviado.value = true;
-    }
-
-    const datoValido = computed(() =>
-        estado.value && animo.value && infoAnimo.value
-    );
-
     const registroAnimo = ref([]);
 
     const guardarDato = () => {
         console.log(formulario.value)
-        registroAnimo.value.push(formulario);
+        registroAnimo.value.unshift(formulario);
         localStorage.setItem('registroAnimo', JSON.stringify(registroAnimo.value))
     }
 
@@ -32,12 +21,8 @@
         const datosAnimoJSON = localStorage.getItem('registroAnimo');
         if (datosAnimoJSON) {
             registroAnimo.value = JSON.parse(datosAnimoJSON);
-            //Object.assign(formulario, JSON.parse(datosAnimoJSON))
         }
     });
-
-
-
 </script>
 
 <template>
@@ -68,13 +53,17 @@
         </div>
         
         <button @click="guardarDato">¡Guardar!</button>
-
-
+        
         <article class="registro">
-            <h1>Tu registro de ánimo</h1>
-            <div class="animo" v-for="miAnimo in registroAnimo" :key="miAnimo.id">
-                <h2>{{ miAnimo.animo }} {{ miAnimo.estado }}</h2>
-                <p>{{ miAnimo.infoAnimo }}</p>
+            <div v-if="registroAnimo.length">
+                <h1>Tu registro de ánimo</h1>
+                <div class="animo" v-for="miAnimo in registroAnimo" :key="miAnimo.id">
+                    <h2>{{ miAnimo.animo }} {{ miAnimo.estado }}</h2>
+                    <p>{{ miAnimo.infoAnimo }}</p>
+                </div>
+            </div>
+            <div v-else>
+                <h2>Aquí estarán disponibles tu registros</h2>
             </div>
         </article>
     </section>
@@ -145,26 +134,41 @@
         color: purple;
     }
 
+    .registro h2 {
+        font-family: "Oswald", sans-serif;
+        color: purple;
+    }
+
     .animo {
         border-radius: 25px;
         border: 2px solid purple;
         padding: 1%;
         width: 95%;
         margin: 1% auto;
+        display: flex;
+        background-color: deepskyblue;
     }
 
     .animo h2 {
         background-color: pink;
         color: purple;
-        width: 40%;
-        margin: auto;
+        width: 30%;
+        margin: 1%;
         border-radius: 50px;
         font-family: "Oswald", sans-serif;
+        display: flex;
+        flex-wrap: wrap;
     }
 
     .animo p {
         font-size: 18px;
         font-family: Verdana, Geneva, Tahoma, sans-serif;
+        width: 66%;
+        margin: 1%;
+        text-align: left;
     }
 
+    select, option {
+        font-size: 24px;
+    }
 </style>
